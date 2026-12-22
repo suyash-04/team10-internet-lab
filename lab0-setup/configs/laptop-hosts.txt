@@ -1,0 +1,16 @@
+# Append these entries to your laptop's hosts file:
+#   Linux / macOS : /etc/hosts
+#   Windows       : C:\Windows\System32\drivers\etc\hosts (as Administrator)
+# Replace teamXX with your assigned group ID (e.g., team07).
+
+# --- Internet & Intranet Lab (teamXX.bct.lab) IPv4 ---
+192.168.56.10 ns1.teamXX.bct.lab
+192.168.56.20 www.teamXX.bct.lab web.teamXX.bct.lab intranet.teamXX.bct.lab
+192.168.56.30 mail.teamXX.bct.lab
+192.168.56.11 ns2.teamXX.bct.lab mail.teamXXb.bct.lab
+
+# --- Internet & Intranet Lab (teamXX.bct.lab) IPv6 ---
+2001:db8:56::10 ns1.teamXX.bct.lab
+2001:db8:56::20 www.teamXX.bct.lab web.teamXX.bct.lab intranet.teamXX.bct.lab
+2001:db8:56::30 mail.teamXX.bct.lab
+2001:db8:56::11 ns2.teamXX.bct.lab mail.teamXXb.bct.lab

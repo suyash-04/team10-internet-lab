@@ -1,0 +1,14 @@
+# /etc/netplan/01-lab.yaml (VM2 - ns2.teamXX.bct.lab)
+# Verify interface names with `ip -br a` before applying (commonly enp0s3 = NAT, enp0s8 = Host-Only).
+network:
+  version: 2
+  ethernets:
+    enp0s3: # NAT: Internet access and default route
+      dhcp4: true
+    enp0s8: # Host-Only: private lab network, no gateway
+      addresses:
+        - 192.168.56.11/24      # ns2
+        - 2001:db8:56::11/64    # ns2 (IPv6)
+      nameservers:
+        addresses: [192.168.56.10, 2001:db8:56::10]
+        search: [teamXX.bct.lab]
