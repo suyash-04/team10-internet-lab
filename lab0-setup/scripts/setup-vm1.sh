@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Lab 0 — VM1 (ns1.teamXX.bct.lab) Automated Setup Script
+# Lab 0 — VM1 (ns1.team10.bct.lab) Automated Setup Script
 # Run inside VM1 (Ubuntu Server 26.04 LTS / 24.04 LTS) as a sudo-enabled user.
 set -euo pipefail
 
-TEAM="${TEAM:-teamXX}"
+TEAM="${TEAM:-team10}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NETPLAN_SRC="${SCRIPT_DIR}/../configs/vm1-01-lab.yaml"
 
@@ -11,7 +11,7 @@ echo "=== [1/5] Setting hostname to ns1.${TEAM}.bct.lab ==="
 sudo hostnamectl set-hostname "ns1.${TEAM}.bct.lab"
 
 echo "=== [2/5] Installing Netplan configuration (/etc/netplan/01-lab.yaml) ==="
-sed "s/teamXX/${TEAM}/g" "${NETPLAN_SRC}" | sudo tee /etc/netplan/01-lab.yaml >/dev/null
+sed "s/team10/${TEAM}/g" "${NETPLAN_SRC}" | sudo tee /etc/netplan/01-lab.yaml >/dev/null
 sudo chmod 600 /etc/netplan/01-lab.yaml
 echo "Running 'sudo netplan try' — press Enter to confirm if connectivity remains intact..."
 sudo netplan try

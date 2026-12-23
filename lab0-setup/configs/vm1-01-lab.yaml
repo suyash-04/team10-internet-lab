@@ -1,4 +1,4 @@
-# /etc/netplan/01-lab.yaml (VM1 - ns1.teamXX.bct.lab)
+# /etc/netplan/01-lab.yaml (VM1 - ns1.team10.bct.lab)
 # Verify interface names with `ip -br a` before applying (commonly enp0s3 = NAT, enp0s8 = Host-Only).
 network:
   version: 2
@@ -15,4 +15,4 @@ network:
         - 2001:db8:56::30/64    # mail (IPv6)
       nameservers:
         addresses: [192.168.56.10, 2001:db8:56::10]
-        search: [teamXX.bct.lab]
+        search: [team10.bct.lab]
