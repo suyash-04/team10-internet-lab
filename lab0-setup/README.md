@@ -167,7 +167,6 @@ sudo rm /etc/ssh/ssh_host_* && sudo dpkg-reconfigure openssh-server    # Regener
 
 ## 5. Results
 
-> **Reminder (Lab Rules):** Every screenshot must show a terminal with `hostnamectl --static; date` visible. You can run [`scripts/verify-lab0.sh`](./scripts/verify-lab0.sh) inside VM1/VM2 to print the required header and verification outputs together.
 
 ### 5.1 Verification Checklist (Section 0.2)
 

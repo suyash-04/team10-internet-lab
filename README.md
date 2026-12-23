@@ -10,12 +10,12 @@
 
 ## Group Members
 
-| S.N. | Name                   | Roll Number | Role / Notes   |
-| ---- | ---------------------- | ----------- | -------------- |
-| 1    | Niraj Karki            | 079BCT049   | Member         |
-| 2    | Pariskar Sharma Poudel | 079BCT055   | Member         |
-| 3    | Pratap Kunwar          | 079BCT064   | Member         |
-| 4    | Suyash Adhikari        | 079BCT090   | VM Host / Lead |
+| S.N. | Name                   | Roll Number |  
+| ---- | ---------------------- | ----------- | 
+| 1    | Niraj Karki            | 079BCT049   | 
+| 2    | Pariskar Sharma Poudel | 079BCT055   | 
+| 3    | Pratap Kunwar          | 079BCT064   | 
+| 4    | Suyash Adhikari        | 079BCT090   | 
 
 ---
 
@@ -48,11 +48,3 @@
 
 ---
 
-## Quick Setup Checklist (Lab 0)
-
-1. Replace `team10` with your actual team ID across files (`README.md`, `lab0-setup/report.md`, `lab0-setup/configs/*`, `lab0-setup/scripts/*`) and fill in group member names and roll numbers.
-2. Create VM1 (Ubuntu Server 26.04 LTS, NAT + Host-Only) and apply `lab0-setup/configs/vm1-01-lab.yaml` or run `lab0-setup/scripts/setup-vm1.sh`.
-3. Shut down VM1, take a snapshot named `"Lab 0 done"`, clone it to create VM2 (new MAC addresses), and run `lab0-setup/scripts/setup-vm2.sh`.
-4. Append `lab0-setup/configs/laptop-hosts.txt` to your laptop's hosts file.
-5. Run `lab0-setup/scripts/verify-lab0.sh` on VM1/VM2, capture screenshots (making sure `hostnamectl --static; date` is visible), save them in `lab0-setup/screenshots/`, and link them in `lab0-setup/report.md`.
-6. Commit your changes and push to your private GitHub/GitLab repository.
