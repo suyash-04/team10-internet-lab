@@ -183,7 +183,7 @@ sudo rm /etc/ssh/ssh_host_* && sudo dpkg-reconfigure openssh-server    # Regener
 ### 5.2 Deliverables & Screenshots (Insert Own Proofs Here)
 
 - **Repository Link:** https://github.com/suyash-04/team10-internet-lab
-- **Screen Recording (3–5 min narrated walkthrough):** `<INSERT_RECORDING_LINK_OR_PATH_HERE>`
+
 
 #### Screenshot 1: VM1 `hostnamectl --static; date`, `ip -br a`, `docker compose version`, and `sudo ufw status`
 ![VM1 Verification](./screenshots/s1.png)
