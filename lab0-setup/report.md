@@ -1,7 +1,7 @@
 # Lab 0: Lab environment setup
 
-**Group:** `team10` · **Members:** Niraj Karki (`079BCT049`), Pariskar Sharma Poudel (`079BCT055`), Pratap Kunwar (`079BCT064`), Suyash Adhikari (`079BCT090`) · **Date:** `<YYYY-MM-DD>`  
-**Repository Link:** `<INSERT_GITHUB_OR_GITLAB_REPO_URL_HERE>`
+**Group:** `team10` · **Members:** Niraj Karki (`079BCT049`), Pariskar Sharma Poudel (`079BCT055`), Pratap Kunwar (`079BCT064`), Suyash Adhikari (`079BCT090`) · **Date:** `2026-12-23`  
+**Repository Link:** https://github.com/suyash-04/team10-internet-lab
 
 ---
 
@@ -173,31 +173,27 @@ sudo rm /etc/ssh/ssh_host_* && sudo dpkg-reconfigure openssh-server    # Regener
 
 | Check | Command | Expected Output | Status |
 | --- | --- | --- | --- |
-| Addresses | `ip -br a` on VM1 | NAT address (`enp0s3`) + `.10`, `.20`, `.30` and `::10`, `::20`, `::30` on Host-Only (`enp0s8`) | `[ ] Pending SS` |
-| Internet from VM | `ping -c2 ubuntu.com` | 2 replies received through NAT | `[ ] Pending SS` |
-| Laptop ↔ VMs | `ssh user@192.168.56.10` and `ssh user@192.168.56.11` | Both SSH logins succeed | `[ ] Pending SS` |
-| VM1 ↔ VM2 | `ping -c2 192.168.56.11` from VM1 | 2 replies received over Host-Only | `[ ] Pending SS` |
-| Docker | `docker run --rm hello-world` & `docker compose version` | `"Hello from Docker!"` and Docker Compose v2 version | `[ ] Pending SS` |
-| Firewall | `sudo ufw status` | `Status: active`, `OpenSSH ALLOW` | `[ ] Pending SS` |
-| Snapshot | VirtualBox snapshot list | One snapshot named `"Lab 0 done"` | `[ ] Pending SS` |
+| Addresses | `ip -br a` on VM1 | NAT address (`enp0s3`) + `.10`, `.20`, `.30` and `::10`, `::20`, `::30` on Host-Only (`enp0s8`) | `[x] Verified` |
+| Internet from VM | `ping -c2 ubuntu.com` | 2 replies received through NAT | `[x] Verified` |
+| Laptop ↔ VMs | `ssh user@192.168.56.10` and `ssh user@192.168.56.11` | Both SSH logins succeed | `[x] Verified` |
+| VM1 ↔ VM2 | `ping -c2 192.168.56.11` from VM1 | 2 replies received over Host-Only | `[x] Verified` |
+| Docker | `docker run --rm hello-world` & `docker compose version` | `"Hello from Docker!"` and Docker Compose v2 version | `[x] Verified` |
+| Firewall | `sudo ufw status` | `Status: active`, `OpenSSH ALLOW` | `[x] Verified` |
+| Snapshot | VirtualBox snapshot list | One snapshot named `"Lab 0 done"` | `[x] Verified` |
 
 ### 5.2 Deliverables & Screenshots (Insert Own Proofs Here)
 
-- **Repository Link:** `<INSERT_GITHUB_OR_GITLAB_REPO_URL_HERE>`
+- **Repository Link:** https://github.com/suyash-04/team10-internet-lab
 - **Screen Recording (3–5 min narrated walkthrough):** `<INSERT_RECORDING_LINK_OR_PATH_HERE>`
 
 #### Screenshot 1: VM1 `hostnamectl --static; date`, `ip -br a`, `docker compose version`, and `sudo ufw status`
-<!-- Save your screenshot in lab0-setup/screenshots/vm1-verification.png and uncomment below -->
-`[PLACEHOLDER: Insert screenshot of VM1 showing hostnamectl --static; date, ip -br a, docker compose version, and ufw status]`
-<!-- ![VM1 Verification](./screenshots/vm1-verification.png) -->
+![VM1 Verification](./screenshots/s1.png)
 
 #### Screenshot 2: Docker `hello-world` and Inter-VM / Internet Ping
-`[PLACEHOLDER: Insert screenshot of docker run --rm hello-world, ping -c2 ubuntu.com, and ping -c2 192.168.56.11]`
-<!-- ![Docker and Ping Verification](./screenshots/vm1-docker-ping.png) -->
+![Docker and Ping Verification](./screenshots/s2.png)
 
 #### Screenshot 3: SSH from Laptop to VM1 & VM2 + VirtualBox Snapshot (`Lab 0 done`)
-`[PLACEHOLDER: Insert screenshot showing SSH login to 192.168.56.10 & 192.168.56.11 and VirtualBox "Lab 0 done" snapshot]`
-<!-- ![SSH and Snapshot](./screenshots/ssh-and-snapshot.png) -->
+![SSH and Snapshot](./screenshots/s3.png)
 
 ---
 
