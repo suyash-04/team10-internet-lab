@@ -1,6 +1,6 @@
 # Lab 0: Lab environment setup
 
-**Group:** `teamXX` · **Members:** `<Member 1 (PUL079BCTXXX)>`, `<Member 2 (PUL079BCTXXX)>`, `<Member 3 (PUL079BCTXXX)>`, `<Member 4 (PUL079BCTXXX)>` · **Date:** `<YYYY-MM-DD>`  
+**Group:** `team10` · **Members:** Niraj Karki (`079BCT049`), Pariskar Sharma Poudel (`079BCT055`), Pratap Kunwar (`079BCT064`), Suyash Adhikari (`079BCT090`) · **Date:** `<YYYY-MM-DD>`  
 **Repository Link:** `<INSERT_GITHUB_OR_GITLAB_REPO_URL_HERE>`
 
 ---
@@ -37,8 +37,8 @@ flowchart LR
     Laptop["Laptop (Host)<br/>192.168.56.1<br/>2001:db8:56::1<br/>SSH, Browser, Wireshark,<br/>Thunderbird, Packet Tracer"]
 
     subgraph HostOnly["Host-Only Network (vboxnet0)<br/>192.168.56.0/24 & 2001:db8:56::/64"]
-        VM1["VM1: ns1.teamXX.bct.lab<br/>enp0s8: .10 (ns1), .20 (web), .30 (mail)<br/>IPv6: ::10, ::20, ::30<br/>RAM: 2–3 GB | Docker, BIND9, Web, Mail"]
-        VM2["VM2: ns2.teamXX.bct.lab<br/>enp0s8: .11 (ns2)<br/>IPv6: ::11<br/>RAM: 1 GB | Secondary DNS & Mail"]
+        VM1["VM1: ns1.team10.bct.lab<br/>enp0s8: .10 (ns1), .20 (web), .30 (mail)<br/>IPv6: ::10, ::20, ::30<br/>RAM: 2–3 GB | Docker, BIND9, Web, Mail"]
+        VM2["VM2: ns2.team10.bct.lab<br/>enp0s8: .11 (ns2)<br/>IPv6: ::11<br/>RAM: 1 GB | Secondary DNS & Mail"]
     end
 
     Laptop <-->|Host-Only / SSH| VM1
@@ -52,8 +52,8 @@ flowchart LR
 
 | Machine | Hostname | Adapter 1 (NAT) | Adapter 2 (Host-Only IPv4) | Adapter 2 (Host-Only IPv6) | RAM / Disk | Role |
 | --- | --- | --- | --- | --- | --- | --- |
-| **VM1** | `ns1.teamXX.bct.lab` | DHCP (`enp0s3`) | `192.168.56.10/24` (ns1)<br>`192.168.56.20/24` (web)<br>`192.168.56.30/24` (mail) | `2001:db8:56::10/64` (ns1)<br>`2001:db8:56::20/64` (web)<br>`2001:db8:56::30/64` (mail) | 2–3 GB / 30 GB | Primary DNS, Web/Docker, Mail, CMS, Squid |
-| **VM2** | `ns2.teamXX.bct.lab` | DHCP (`enp0s3`) | `192.168.56.11/24` (ns2) | `2001:db8:56::11/64` (ns2) | 1 GB / 30 GB (clone) | Secondary DNS, Secondary Mail (`teamXXb.bct.lab`), test client |
+| **VM1** | `ns1.team10.bct.lab` | DHCP (`enp0s3`) | `192.168.56.10/24` (ns1)<br>`192.168.56.20/24` (web)<br>`192.168.56.30/24` (mail) | `2001:db8:56::10/64` (ns1)<br>`2001:db8:56::20/64` (web)<br>`2001:db8:56::30/64` (mail) | 2–3 GB / 30 GB | Primary DNS, Web/Docker, Mail, CMS, Squid |
+| **VM2** | `ns2.team10.bct.lab` | DHCP (`enp0s3`) | `192.168.56.11/24` (ns2) | `2001:db8:56::11/64` (ns2) | 1 GB / 30 GB (clone) | Secondary DNS, Secondary Mail (`team10b.bct.lab`), test client |
 | **Laptop** | Host OS | Host Internet | `192.168.56.1/24` | `2001:db8:56::1/64` | ≥ 8 GB RAM | SSH client, Browser, Wireshark, Thunderbird, Packet Tracer, draw.io |
 
 ### 3.3 Software Toolchain
@@ -97,13 +97,13 @@ network:
         - 2001:db8:56::30/64    # mail (IPv6)
       nameservers:
         addresses: [192.168.56.10, 2001:db8:56::10]
-        search: [teamXX.bct.lab]
+        search: [team10.bct.lab]
 ```
 - Restrict permissions, safely test the Netplan configuration, and set VM1's FQDN hostname:
 ```bash
 sudo chmod 600 /etc/netplan/01-lab.yaml            # Restricts Netplan file permissions to root as required by netplan
 sudo netplan try                                   # Applies config with automatic rollback if confirmation times out
-sudo hostnamectl set-hostname ns1.teamXX.bct.lab   # Sets VM1's static hostname to its lab FQDN
+sudo hostnamectl set-hostname ns1.team10.bct.lab   # Sets VM1's static hostname to its lab FQDN
 ```
 
 ### Step 3: Update System and Install Base Tools
@@ -130,7 +130,7 @@ sudo ufw status verbose           # Displays active firewall rules and default p
 ### Step 6: Create the Group Git Repository
 - Create the repository directory layout and push it to a private GitHub or GitLab repository:
 ```text
-teamXX-internet-lab/
+team10-internet-lab/
 ├── lab0-setup/    ├── lab5-cms/
 ├── lab1-dns/      ├── lab6-proxy/
 ├── lab2-web/      ├── lab7-pt/
@@ -142,7 +142,7 @@ teamXX-internet-lab/
 - Shut down `VM1`, take a VirtualBox snapshot named **`Lab 0 done`**, and create a **Full Clone** (`VM2`) with **Generate new MAC addresses for all network adapters** enabled and RAM set to **1 GB**.
 - Boot `VM2`, apply [`configs/vm2-01-lab.yaml`](./configs/vm2-01-lab.yaml) (`192.168.56.11/24` and `2001:db8:56::11/64`), and make VM2's identity unique (automated in [`scripts/setup-vm2.sh`](./scripts/setup-vm2.sh)):
 ```bash
-sudo hostnamectl set-hostname ns2.teamXX.bct.lab                       # Sets VM2's static hostname
+sudo hostnamectl set-hostname ns2.team10.bct.lab                       # Sets VM2's static hostname
 sudo rm /etc/machine-id && sudo systemd-machine-id-setup               # Generates a unique systemd machine-id for the clone
 sudo rm /etc/ssh/ssh_host_* && sudo dpkg-reconfigure openssh-server    # Regenerates unique SSH host keys for VM2
 ```
@@ -150,14 +150,14 @@ sudo rm /etc/ssh/ssh_host_* && sudo dpkg-reconfigure openssh-server    # Regener
 ### Step 8: Configure Laptop Hosts File
 - Append [`configs/laptop-hosts.txt`](./configs/laptop-hosts.txt) to `/etc/hosts` (Linux/macOS) or `C:\Windows\System32\drivers\etc\hosts` (Windows as Administrator) so the laptop resolves lab hostnames before Lab 1 DNS is configured:
 ```text
-192.168.56.10 ns1.teamXX.bct.lab
-192.168.56.20 www.teamXX.bct.lab web.teamXX.bct.lab intranet.teamXX.bct.lab
-192.168.56.30 mail.teamXX.bct.lab
-192.168.56.11 ns2.teamXX.bct.lab mail.teamXXb.bct.lab
-2001:db8:56::10 ns1.teamXX.bct.lab
-2001:db8:56::20 www.teamXX.bct.lab web.teamXX.bct.lab intranet.teamXX.bct.lab
-2001:db8:56::30 mail.teamXX.bct.lab
-2001:db8:56::11 ns2.teamXX.bct.lab mail.teamXXb.bct.lab
+192.168.56.10 ns1.team10.bct.lab
+192.168.56.20 www.team10.bct.lab web.team10.bct.lab intranet.team10.bct.lab
+192.168.56.30 mail.team10.bct.lab
+192.168.56.11 ns2.team10.bct.lab mail.team10b.bct.lab
+2001:db8:56::10 ns1.team10.bct.lab
+2001:db8:56::20 www.team10.bct.lab web.team10.bct.lab intranet.team10.bct.lab
+2001:db8:56::30 mail.team10.bct.lab
+2001:db8:56::11 ns2.team10.bct.lab mail.team10b.bct.lab
 ```
 
 ### Step 9: Install Client Tools on the Laptop
@@ -214,7 +214,7 @@ sudo rm /etc/ssh/ssh_host_* && sudo dpkg-reconfigure openssh-server    # Regener
 
 ## 7. Conclusion
 
-In this lab, the foundational two-VM Ubuntu Server environment (`ns1.teamXX.bct.lab` and `ns2.teamXX.bct.lab`) was planned and configured with dual-adapter networking (NAT for Internet access and dual-stack IPv4/IPv6 Host-Only for isolated lab services), Docker Engine with Compose v2, UFW firewall protection, and a structured group Git repository (`teamXX-internet-lab`). With the `"Lab 0 done"` snapshot and verification workflow in place, the environment is ready for Labs 1 through 8.
+In this lab, the foundational two-VM Ubuntu Server environment (`ns1.team10.bct.lab` and `ns2.team10.bct.lab`) was planned and configured with dual-adapter networking (NAT for Internet access and dual-stack IPv4/IPv6 Host-Only for isolated lab services), Docker Engine with Compose v2, UFW firewall protection, and a structured group Git repository (`team10-internet-lab`). With the `"Lab 0 done"` snapshot and verification workflow in place, the environment is ready for Labs 1 through 8.
 
 ---
 
