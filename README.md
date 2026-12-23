@@ -10,12 +10,12 @@
 
 ## Group Members
 
-| S.N. | Name                   | Roll Number | Role / Notes   |
-| ---- | ---------------------- | ----------- | -------------- |
-| 1    | Niraj Karki            | 079BCT049   | Member         |
-| 2    | Pariskar Sharma Poudel | 079BCT055   | Member         |
-| 3    | Pratap Kunwar          | 079BCT064   | Member         |
-| 4    | Suyash Adhikari        | 079BCT090   | VM Host / Lead |
+| S.N. | Name                   | Roll Number |  
+| ---- | ---------------------- | ----------- | 
+| 1    | Niraj Karki            | 079BCT049   | 
+| 2    | Pariskar Sharma Poudel | 079BCT055   | 
+| 3    | Pratap Kunwar          | 079BCT064   | 
+| 4    | Suyash Adhikari        | 079BCT090   | 
 
 ---
 
