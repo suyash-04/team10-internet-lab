@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Lab 0 — VM2 (ns2.teamXX.bct.lab) Post-Clone Setup Script
+# Lab 0 — VM2 (ns2.team10.bct.lab) Post-Clone Setup Script
 # Run inside VM2 immediately after full-cloning VM1 (with new MAC addresses).
 set -euo pipefail
 
-TEAM="${TEAM:-teamXX}"
+TEAM="${TEAM:-team10}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NETPLAN_SRC="${SCRIPT_DIR}/../configs/vm2-01-lab.yaml"
 
@@ -11,7 +11,7 @@ echo "=== [1/4] Setting hostname to ns2.${TEAM}.bct.lab ==="
 sudo hostnamectl set-hostname "ns2.${TEAM}.bct.lab"
 
 echo "=== [2/4] Updating Netplan configuration (/etc/netplan/01-lab.yaml) ==="
-sed "s/teamXX/${TEAM}/g" "${NETPLAN_SRC}" | sudo tee /etc/netplan/01-lab.yaml >/dev/null
+sed "s/team10/${TEAM}/g" "${NETPLAN_SRC}" | sudo tee /etc/netplan/01-lab.yaml >/dev/null
 sudo chmod 600 /etc/netplan/01-lab.yaml
 echo "Running 'sudo netplan try' — press Enter to confirm..."
 sudo netplan try
