@@ -1,6 +1,6 @@
 # Lab 0: Lab environment setup
 
-**Group:** `team10` · **Members:** Niraj Karki (`079BCT049`), Pariskar Sharma Poudel (`079BCT055`), Pratap Kunwar (`079BCT064`), Suyash Adhikari (`079BCT090`) · **Date:** `2026-12-23`  
+**Group:** `team10` · **Members:** Niraj Karki (`079BCT049`), Pariskar Sharma Poudel (`079BCT055`), Pratap Kunwar (`079BCT064`), Suyash Adhikari (`079BCT090`) · **Date:** `2026-12-25`  
 **Repository Link:** https://github.com/suyash-04/team10-internet-lab
 
 ---
